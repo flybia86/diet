@@ -3,134 +3,77 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Modern To-Do App</title>
+    <title>내 손안의 건강 비서 | 맞춤 식단 & 운동</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
-        body { font-family: 'Pretendard', sans-serif; }
-        .todo-item { transition: all 0.2s ease; }
-        .completed-text { text-decoration: line-through; color: #9ca3af; }
-        .progress-bar { transition: width 0.4s ease-in-out; }
+        body { font-family: 'Pretendard', sans-serif; background-color: #f8fafc; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
     </style>
 </head>
-<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen py-10 px-4">
+<body class="pb-20">
 
-    <div class="max-w-md mx-auto bg-white rounded-3xl shadow-2xl overflow-hidden">
-        <div class="p-8 bg-indigo-600 text-white">
-            <h1 class="text-2xl font-bold mb-4">My Tasks</h1>
-            
-            <div class="flex justify-between items-end mb-2">
-                <span class="text-sm opacity-80" id="progress-text">0% 완료</span>
-                <span class="text-sm opacity-80" id="task-count">0 / 0</span>
+    <header class="bg-emerald-600 text-white p-6 rounded-b-3xl shadow-lg">
+        <h1 class="text-2xl font-bold text-center">Health Mate</h1>
+        <p class="text-center text-emerald-100 text-sm mt-1">맞춤형 식단 & 운동 가이드</p>
+    </header>
+
+    <main class="max-w-md mx-auto p-4 space-y-6">
+        
+        <section id="user-info" class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+            <h2 class="text-lg font-bold mb-4 text-gray-800"><i class="fas fa-user-edit mr-2 text-emerald-500"></i>내 정보 설정</h2>
+            <div class="space-y-3">
+                <div class="grid grid-cols-2 gap-2">
+                    <select id="gender" class="p-3 border rounded-xl bg-gray-50 text-sm">
+                        <option value="male">남성</option>
+                        <option value="female">여성</option>
+                    </select>
+                    <input type="number" id="age" placeholder="나이" class="p-3 border rounded-xl bg-gray-50 text-sm">
+                </div>
+                <input type="number" id="weight" placeholder="현재 체중 (kg)" class="w-full p-3 border rounded-xl bg-gray-50 text-sm">
+                <select id="disease" class="w-full p-3 border rounded-xl bg-gray-50 text-sm">
+                    <option value="none">질병 없음 (일반)</option>
+                    <option value="diabetes">당뇨 (저당 식단)</option>
+                    <option value="hypertension">고혈압 (저염 식단)</option>
+                    <option value="gluten">글루텐 알러지 (밀가루 제한)</option>
+                </select>
+                <button onclick="saveProfile()" class="w-full bg-emerald-500 text-white py-3 rounded-xl font-bold hover:bg-emerald-600 transition">설정 저장하기</button>
             </div>
-            <div class="w-full bg-indigo-800 rounded-full h-2.5">
-                <div id="progress-bar" class="progress-bar bg-white h-2.5 rounded-full" style="width: 0%"></div>
+        </section>
+
+        <section class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+            <h2 class="text-lg font-bold mb-4 text-gray-800"><i class="fas fa-utensils mr-2 text-orange-500"></i>오늘의 한식 식단</h2>
+            <div id="diet-display" class="bg-orange-50 p-4 rounded-xl border border-orange-100 mb-4">
+                <p class="text-gray-600 text-sm italic">정보를 입력하면 맞춤 식단이 나타납니다.</p>
             </div>
-        </div>
-
-        <div class="p-6 border-b border-gray-100">
-            <div class="flex gap-2">
-                <input type="text" id="todo-input" 
-                    class="flex-1 px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all"
-                    placeholder="새로운 할 일을 입력하세요...">
-                <button id="add-btn" 
-                    class="bg-indigo-600 hover:bg-indigo-700 text-white p-3 rounded-xl transition-colors shadow-lg shadow-indigo-200">
-                    <i class="fas fa-plus"></i>
-                </button>
+            
+            <div class="border-t pt-4">
+                <h3 class="text-sm font-bold text-gray-700 mb-2">💡 다이어트 대체 추천</h3>
+                <div class="grid grid-cols-2 gap-2 text-xs">
+                    <div class="bg-gray-100 p-2 rounded-lg"><b>흰쌀밥</b> → 현미밥</div>
+                    <div class="bg-gray-100 p-2 rounded-lg"><b>밀가루면</b> → 곤약면</div>
+                    <div class="bg-gray-100 p-2 rounded-lg"><b>양념치킨</b> → 구운 닭가슴살</div>
+                    <div class="bg-gray-100 p-2 rounded-lg"><b>일반 쌈장</b> → 저염 두부쌈장</div>
+                </div>
             </div>
-        </div>
+        </section>
 
-        <ul id="todo-list" class="p-4 max-h-[400px] overflow-y-auto space-y-3">
-            </ul>
+        <section class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+            <h2 class="text-lg font-bold mb-4 text-gray-800"><i class="fas fa-running mr-2 text-blue-500"></i>운동 강도 선택</h2>
+            <div class="flex gap-2 mb-4">
+                <button onclick="showWorkout('low')" class="flex-1 py-2 text-xs font-bold rounded-lg bg-blue-100 text-blue-700">저강도</button>
+                <button onclick="showWorkout('mid')" class="flex-1 py-2 text-xs font-bold rounded-lg bg-yellow-100 text-yellow-700">중강도</button>
+                <button onclick="showWorkout('high')" class="flex-1 py-2 text-xs font-bold rounded-lg bg-red-100 text-red-700">고강도</button>
+            </div>
+            <div id="workout-desc" class="text-sm text-gray-700 min-h-[60px] bg-gray-50 p-3 rounded-xl">
+                강도를 선택해 주세요.
+            </div>
+            <button onclick="recordWorkout()" class="w-full mt-3 border-2 border-blue-500 text-blue-500 py-2 rounded-xl text-sm font-bold">오늘 운동 기록하기</button>
+        </section>
 
-        <div id="empty-state" class="p-10 text-center text-gray-400">
-            <i class="fas fa-clipboard-list text-4xl mb-3 block"></i>
-            <p>할 일이 없습니다. 새로 추가해보세요!</p>
-        </div>
-    </div>
-
-    <script>
-        const input = document.getElementById('todo-input');
-        const addBtn = document.getElementById('add-btn');
-        const todoList = document.getElementById('todo-list');
-        const emptyState = document.getElementById('empty-state');
-        const progressBar = document.getElementById('progress-bar');
-        const progressText = document.getElementById('progress-text');
-        const taskCountText = document.getElementById('task-count');
-
-        // 로컬 스토리지에서 할 일 불러오기
-        let todos = JSON.parse(localStorage.getItem('todos')) || [];
-
-        function saveTodos() {
-            localStorage.setItem('todos', JSON.stringify(todos));
-            updateUI();
-        }
-
-        function updateUI() {
-            todoList.innerHTML = '';
-            
-            if (todos.length === 0) {
-                emptyState.classList.remove('hidden');
-            } else {
-                emptyState.classList.add('hidden');
-            }
-
-            todos.forEach((todo, index) => {
-                const li = document.createElement('li');
-                li.className = `todo-item flex items-center justify-between p-4 rounded-2xl border border-gray-100 bg-gray-50 hover:bg-white hover:shadow-md ${todo.completed ? 'opacity-70' : ''}`;
-                
-                li.innerHTML = `
-                    <div class="flex items-center gap-3">
-                        <input type="checkbox" ${todo.completed ? 'checked' : ''} 
-                            onchange="toggleTodo(${index})"
-                            class="w-5 h-5 rounded text-indigo-600 focus:ring-indigo-500 cursor-pointer">
-                        <span class="font-medium ${todo.completed ? 'completed-text' : 'text-gray-700'}">${todo.text}</span>
-                    </div>
-                    <button onclick="deleteTodo(${index})" class="text-gray-400 hover:text-red-500 transition-colors p-2">
-                        <i class="fas fa-trash-can"></i>
-                    </button>
-                `;
-                todoList.appendChild(li);
-            });
-
-            // 진행률 업데이트
-            const total = todos.length;
-            const completed = todos.filter(t => t.completed).length;
-            const percent = total === 0 ? 0 : Math.round((completed / total) * 100);
-            
-            progressBar.style.width = `${percent}%`;
-            progressText.innerText = `${percent}% 완료`;
-            taskCountText.innerText = `${completed} / ${total}`;
-        }
-
-        function addTodo() {
-            const text = input.value.trim();
-            if (text) {
-                todos.push({ text, completed: false });
-                input.value = '';
-                saveTodos();
-            }
-        }
-
-        function toggleTodo(index) {
-            todos[index].completed = !todos[index].completed;
-            saveTodos();
-        }
-
-        function deleteTodo(index) {
-            todos.splice(index, 1);
-            saveTodos();
-        }
-
-        // 이벤트 리스너
-        addBtn.addEventListener('click', addTodo);
-        input.addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') addTodo();
-        });
-
-        // 초기 로드
-        updateUI();
-    </script>
-</body>
-</html>
+        <section class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+            <h2 class="text-lg font-bold mb-4 text-gray-800"><i class="fas fa-history mr-2 text-purple-500"></i>활동 로그</h2>
+            <ul id="log-list" class="space-y-2 text-sm text-gray-600">
+                <li class="text-center
